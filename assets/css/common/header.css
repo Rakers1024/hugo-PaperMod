@@ -49,6 +49,14 @@ button#theme-toggle {
     display: none;
 }
 
+[data-theme="dark"] .light-icon {
+    display: none;
+}
+
+[data-theme="light"] .dark-icon {
+    display: none;
+}
+
 #menu {
     list-style: none;
     word-break: keep-all;

@@ -20,10 +20,36 @@
                         {{- end }}
                     {{- end }}
                     <img src="{{ $img.Permalink }}" alt="" aria-label="logo"
+                        class="light-icon"
                         height="{{- site.Params.label.iconHeight | default "30" -}}">
+                    {{- if site.Params.label.darkIcon }}
+                    {{- $darkImg := resources.Get site.Params.label.darkIcon }}
+                    {{- if $darkImg }}
+                        {{- if and (in $processableFormats $darkImg.MediaType.SubType) (eq $prod true)}}
+                            {{- if site.Params.label.iconHeight }}
+                                {{- $darkImg = $darkImg.Resize (printf "x%d" site.Params.label.iconHeight) }}
+                            {{ else }}
+                                {{- $darkImg = $darkImg.Resize "x30" }}
+                            {{- end }}
+                        {{- end }}
+                        <img src="{{ $darkImg.Permalink }}" alt="" aria-label="logo"
+                            class="dark-icon"
+                            height="{{- site.Params.label.iconHeight | default "30" -}}">
+                    {{- else }}
+                    <img src="{{- site.Params.label.darkIcon | absURL -}}" alt="" aria-label="logo"
+                        class="dark-icon"
+                        height="{{- site.Params.label.iconHeight | default "30" -}}">
+                    {{- end }}
+                    {{- end }}
                 {{- else }}
                 <img src="{{- site.Params.label.icon | absURL -}}" alt="" aria-label="logo"
+                    class="light-icon"
                     height="{{- site.Params.label.iconHeight | default "30" -}}">
+                {{- if site.Params.label.darkIcon }}
+                <img src="{{- site.Params.label.darkIcon | absURL -}}" alt="" aria-label="logo"
+                    class="dark-icon"
+                    height="{{- site.Params.label.iconHeight | default "30" -}}">
+                {{- end }}
                 {{- end -}}
                 {{- else if hasPrefix site.Params.label.iconSVG "<svg" }}
                     {{ site.Params.label.iconSVG | safeHTML }}
